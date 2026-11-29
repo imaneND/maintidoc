@@ -1,4 +1,3 @@
-@'
 groupes:
   - techniciens_pompes
   - techniciens_groupes
@@ -10,4 +9,3 @@ utilisateurs:
     groupes: [techniciens_groupes]
   - id: resp_01
     groupes: [responsables]
-'@ | Set-Content -Path config\utilisateurs.yaml -Encoding ascii
