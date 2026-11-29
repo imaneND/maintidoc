@@ -1,3 +1,5 @@
 ﻿composant,option,qualite,temps,memoire,licence,decision
 OCR,Tesseract 5.4.0 (fra),5/6 valeurs de contrôle retrouvées (manque : 'v1' lu 'vi'),"13,8 s pour 4 pages (CPU, chargement inclus)",182 Mo (pic),Apache 2.0 (dépôt tesseract-ocr/tesseract),"Retenu : qualité équivalente, 18× plus rapide, 22× moins de mémoire"
 OCR,EasyOCR 1.7.2 (fr),"5/6 valeurs de contrôle retrouvées (manque : 'GE-C-01 ; GE-C-02', tableau éclaté)","243,3 s pour 4 pages (CPU, chargement inclus)",4066 Mo (pic),"Apache 2.0 (métadonnées pip, v1.7.2)",Écarté : 4 Go de mémoire et 243 s sur CPU pour une qualité équivalente
+Encodeur texte-image,clip-ViT-B-32-multilingual-v1,4 figures attendues dans le top 5 sur 18 (329 images candidates),"60 s (chargement 21 s, 329 images 38 s, CPU)",1786 Mo (pic),"Apache 2.0 (fiche du modèle texte) ; image : clip-ViT-B-32, licence non précisée sur sa fiche (à vérifier)",À décider
+Encodeur texte-image,xlm-roberta-base-ViT-B-32 (laion5b_s13b_b90k),11 figures attendues dans le top 5 sur 18 (329 images candidates),"69 s (chargement 28 s, 329 images 38 s, CPU)",3641 Mo (pic),MIT (fiche du modèle),À décider

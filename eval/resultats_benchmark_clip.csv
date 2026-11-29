@@ -1,0 +1,19 @@
+﻿question_id,question,document_id,page,rang_clip_st,top5_clip_st,rang_openclip,top5_openclip
+F01,Comment fonctionne un filtre à air à bain d'huile ?,ref_doe_meca_vol1,35,47,non,24,non
+F02,Schéma d'un piston avec ses segments et sa bielle,ref_doe_meca_vol1,27,1,oui,1,oui
+F03,Régulateur de vitesse mécano-hydraulique en survitesse,ref_doe_meca_vol1,55,110,non,38,non
+F04,Circuit de refroidissement d'un moteur diesel,ref_doe_meca_vol1,32,11,non,8,non
+F05,Échangeur de chaleur à tubes en U pour l'eau d'alimentation,ref_doe_meca_vol1,81,58,non,3,oui
+F06,Comment fonctionne une pompe à engrenages ?,ref_doe_meca_vol1,116,47,non,1,oui
+F07,Courbe caractéristique d'une pompe centrifuge,ref_doe_meca_vol1,108,57,non,1,oui
+F08,Vanne à boisseau sphérique,ref_doe_meca_vol2,39,66,non,12,non
+F09,Clapet anti-retour à battant,ref_doe_meca_vol2,55,59,non,32,non
+F10,Tour de refroidissement à tirage induit,ref_doe_meca_vol2,101,30,non,3,oui
+F11,Alternateur triphasé avec connexion en triangle,ref_doe_elec_vol3,87,3,oui,17,non
+F12,Rotor à cage d'écureuil d'un moteur à induction,ref_doe_elec_vol4,30,7,non,1,oui
+F13,Vue en coupe d'un disjoncteur à boîtier moulé,ref_doe_elec_vol4,120,90,non,19,non
+F14,Circuit redresseur en pont,ref_doe_elec_vol1,106,2,oui,1,oui
+F15,Panneau de commande de la pompe A-100 avec ses voyants,manuel_pompe_a,6,69,non,2,oui
+F16,Schéma unifilaire du groupe électrogène C-200,schema_unifilaire_ge_c,1,245,non,2,oui
+F17,Boucle de régulation de tension du groupe D-400,schema_regulation_ge_d,1,5,oui,2,oui
+F18,Circuit hydraulique de la pompe A-100,schema_circuit_pompe_a,1,38,non,1,oui
