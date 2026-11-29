@@ -1,0 +1,3 @@
+﻿composant,option,qualite,temps,memoire,licence,decision
+OCR,Tesseract 5.4.0 (fra),5/6 valeurs de contrôle retrouvées (manque : 'v1' lu 'vi'),"13,8 s pour 4 pages (CPU, chargement inclus)",182 Mo (pic),Apache 2.0 (dépôt tesseract-ocr/tesseract),"Retenu : qualité équivalente, 18× plus rapide, 22× moins de mémoire"
+OCR,EasyOCR 1.7.2 (fr),"5/6 valeurs de contrôle retrouvées (manque : 'GE-C-01 ; GE-C-02', tableau éclaté)","243,3 s pour 4 pages (CPU, chargement inclus)",4066 Mo (pic),"Apache 2.0 (métadonnées pip, v1.7.2)",Écarté : 4 Go de mémoire et 243 s sur CPU pour une qualité équivalente
