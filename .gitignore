@@ -1,6 +1,7 @@
 # Secrets : ne jamais publier
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 secrets/
@@ -12,10 +13,11 @@ __pycache__/
 .venv/
 venv/
 
+# Données générées (recréées par l'ingestion)
+data/
+
 # Divers
 .DS_Store
 .idea/
 .vscode/
 *.log
-.venv/
-.env
