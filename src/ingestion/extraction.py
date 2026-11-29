@@ -10,6 +10,7 @@ from pathlib import Path
 import pymupdf
 
 from src.ingestion.inventaire import Document, lire_inventaire
+from src.ingestion.ocr import ocr_pdf
 
 SEUIL_TEXTE = 20            # caractères minimum pour qu'une page compte comme "avec texte"
 MAX_TRACES_TABLEAUX = 500   # au-delà, la page est un dessin : pas de détection de tableaux
@@ -24,7 +25,7 @@ class Element:
     """Un élément recherchable extrait d'un document."""
     element_id: str
     document_id: str
-    type: str                    # page_texte | tableau | image | figure
+    type: str                    # page_texte | page_ocr | tableau | image | figure
     page: int
     index: int
     contenu: str                 # texte, tableau en texte, ou légende de la figure
@@ -197,6 +198,15 @@ def extraire_pdf_texte(doc: Document, sortie_dir) -> list[Element]:
     return elements
 
 
+def extraire_pdf_ocr(doc: Document, sortie_dir) -> list[Element]:
+    """PDF scanné : texte lu par OCR ; la page entière est conservée comme image."""
+    dossier = Path(sortie_dir) / doc.document_id
+    dossier.mkdir(parents=True, exist_ok=True)
+    return [Element(_id(doc.document_id, "page_ocr", num, 0), doc.document_id,
+                    "page_ocr", num, 0, texte, fichier)
+            for num, texte, fichier in ocr_pdf(doc.chemin, dossier)]
+
+
 def extraire_image(doc: Document) -> list[Element]:
     """Photo : l'original est conservé tel quel ; le titre de l'inventaire sert de description."""
     return [Element(_id(doc.document_id, "image", 1, 0), doc.document_id,
@@ -206,9 +216,11 @@ def extraire_image(doc: Document) -> list[Element]:
 def extraire_document(doc: Document, sortie_dir) -> list[Element]:
     if doc.strategie == "pdf_texte":
         return extraire_pdf_texte(doc, sortie_dir)
+    if doc.strategie == "pdf_ocr":
+        return extraire_pdf_ocr(doc, sortie_dir)
     if doc.strategie == "image":
         return extraire_image(doc)
-    raise NotImplementedError(f"Stratégie « {doc.strategie} » : étape suivante (OCR)")
+    raise NotImplementedError(f"Stratégie inconnue : {doc.strategie}")
 
 
 if __name__ == "__main__":
@@ -218,11 +230,7 @@ if __name__ == "__main__":
 
     total = Counter()
     for d in documents:
-        try:
-            elements = extraire_document(d, sortie)
-        except NotImplementedError:
-            print(f"{d.document_id:28} (OCR : étape suivante)")
-            continue
+        elements = extraire_document(d, sortie)
         comptes = Counter(e.type for e in elements)
         total.update(comptes)
         print(f"{d.document_id:28} " + ", ".join(f"{k} {v}" for k, v in sorted(comptes.items())))
