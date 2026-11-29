@@ -55,6 +55,8 @@ def _tableaux(page, nb_traces: int) -> list[str]:
 
 def _legendes(page) -> list[dict]:
     """Vraies légendes 'Figure N titre' de la page (exclut la table des figures)."""
+    if "LIST OF FIGURES" in page.get_text():
+        return []       # page de table des figures, même sans pointillés
     legendes = []
     for bloc in page.get_text("blocks"):
         texte = " ".join(bloc[4].split())
@@ -63,7 +65,7 @@ def _legendes(page) -> list[dict]:
         # une même ligne peut porter plusieurs légendes (ex. figures 21 et 22)
         for morceau in re.split(r"(?=Figure\s+\d+(?:\.\d+)?\s)", texte):
             m = re.match(r"^Figure\s+(\d+(?:\.\d+)?)\s+(.+)$", morceau.strip())
-            if m:
+            if m and not re.match(r"[a-z]", m.group(2)):   # une phrase ("Figure 5 shows…") n'est pas une légende
                 legendes.append({"numero": m.group(1), "titre": m.group(2),
                                  "bbox": pymupdf.Rect(bloc[:4])})
     return legendes
