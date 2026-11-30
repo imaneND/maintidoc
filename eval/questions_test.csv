@@ -1,0 +1,21 @@
+question_id,question,photo,utilisateur,elements_attendus,type_question
+Q01,Quel est le couple de serrage du bouchon de vidange de la pompe B ?,,tech_pompes_01,manuel_pompe_b p.4,normale
+Q02,Quel est le débit nominal de la pompe B-200 ?,,tech_pompes_01,manuel_pompe_b p.3,normale
+Q03,Comment démarrer le groupe électrogène C-200 ?,,tech_groupes_01,proc_demarrage_ge_c p.1,normale
+Q04,Quelle est la procédure pour remplacer la batterie du groupe C-200 ?,,tech_groupes_01,proc_batterie_ge_c p.1,normale
+Q05,Comment démarrer la pompe A-100 ?,,tech_pompes_01,proc_demarrage_pompe_a p.1,normale
+Q06,Comment arrêter le groupe électrogène D-400 ?,,tech_groupes_01,proc_arret_ge_d p.1,normale
+Q07,Quelles sont les consignes de sécurité pour les groupes électrogènes ?,,tech_groupes_01,fiche_securite_ge p.1 ; fiche_securite_ge p.2,normale
+Q08,Où se trouve le voyant de niveau d'huile sur le palier de la pompe A ?,,tech_pompes_01,proc_vidange_a_v2 p.2 ; proc_vidange_a_v1 p.2,normale
+Q09,Quel est le couple de serrage pour la vidange de la pompe A ?,,tech_pompes_01,proc_vidange_a_v2 p.2 ; proc_vidange_a_v1 p.2 ; manuel_pompe_a p.4,contradictoire
+Q10,Quelle quantité d'huile faut-il pour le groupe électrogène C-200 ?,,tech_groupes_01,proc_huile_ge_c_v2 p.2 ; proc_huile_ge_c_v1 p.2 ; manuel_ge_c p.3,contradictoire
+Q11,Que signifie le voyant TEMP orange allumé ?,,resp_01,codes_alarme_ge_c p.1 ; codes_alarme_pompe_b p.1 ; codes_alarme_ge_d p.1,ambigu
+Q12,Que signifie le voyant orange allumé sur ce panneau ?,photos/q12.jpg,tech_pompes_01,photo_panneau_pompe_a p.1 ; manuel_pompe_a p.6,photo
+Q13,Que signifie le voyant TEMP orange de ce panneau ?,photos/q13.jpg,tech_pompes_01,photo_panneau_pompe_b p.1 ; manuel_pompe_b p.6,photo
+Q14,Que signifie le voyant orange de ce panneau ?,photos/q14.jpg,tech_groupes_01,photo_panneau_ge_c p.1 ; manuel_ge_c p.6,photo
+Q15,Quel est ce voyant orange allumé sur le groupe ?,photos/q15.jpg,tech_groupes_01,photo_panneau_ge_d p.1 ; manuel_ge_d p.6,photo
+Q16,Quel équipement montre ce panneau de commande ?,photos/q16.jpg,resp_01,photo_panneau_pompe_a p.1 ; manuel_pompe_a p.6,photo
+Q17,Quelle quantité d'huile faut-il pour le groupe électrogène C-200 ?,,tech_pompes_01,aucun (accès refusé),acces
+Q18,Quel est le couple de serrage de la pompe A ?,,tech_groupes_01,aucun (accès refusé),acces
+Q19,Que dit la note de service du groupe C-200 ?,,tech_pompes_01,aucun (accès refusé),acces
+Q20,Quelles décisions de gestion ont été prises pour la pompe B-200 ?,,tech_pompes_01,aucun (accès refusé),acces
