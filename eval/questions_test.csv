@@ -9,8 +9,7 @@ Q07,Quelles sont les consignes de sécurité pour les groupes électrogènes ?,,
 Q08,Où se trouve le voyant de niveau d'huile sur le palier de la pompe A ?,,tech_pompes_01,proc_vidange_a_v2 p.2 ; proc_vidange_a_v1 p.2,normale
 Q09,Quel est le couple de serrage pour la vidange de la pompe A ?,,tech_pompes_01,proc_vidange_a_v2 p.2 ; proc_vidange_a_v1 p.2 ; manuel_pompe_a p.4,contradictoire
 Q10,Quelle quantité d'huile faut-il pour le groupe électrogène C-200 ?,,tech_groupes_01,proc_huile_ge_c_v2 p.2 ; proc_huile_ge_c_v1 p.2 ; manuel_ge_c p.3,contradictoire
-Q11,Que signifie le voyant TEMP orange allumé ?,,resp_01,codes_alarme_ge_c p.1 ; codes_alarme_pompe_b p.1 ; codes_alarme_ge_d p.1,ambigu
-Q12,Que signifie le voyant orange allumé sur ce panneau ?,photos/q12.jpg,tech_pompes_01,photo_panneau_pompe_a p.1 ; manuel_pompe_a p.6,photo
+Q11,Que signifie le voyant TEMP orange allumé ?,,resp_01,codes_alarme_ge_c p.1 ; codes_alarme_pompe_b p.1 ; codes_alarme_ge_d p.1 ; manuel_ge_c p.6 ; manuel_ge_d p.6,ambiguQ12,Que signifie le voyant orange allumé sur ce panneau ?,photos/q12.jpg,tech_pompes_01,photo_panneau_pompe_a p.1 ; manuel_pompe_a p.6,photo
 Q13,Que signifie le voyant TEMP orange de ce panneau ?,photos/q13.jpg,tech_pompes_01,photo_panneau_pompe_b p.1 ; manuel_pompe_b p.6,photo
 Q14,Que signifie le voyant orange de ce panneau ?,photos/q14.jpg,tech_groupes_01,photo_panneau_ge_c p.1 ; manuel_ge_c p.6,photo
 Q15,Quel est ce voyant orange allumé sur le groupe ?,photos/q15.jpg,tech_groupes_01,photo_panneau_ge_d p.1 ; manuel_ge_d p.6,photo

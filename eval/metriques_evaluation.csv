@@ -1,3 +1,3 @@
 ﻿configuration,recall_at_5,mrr_at_10,top5,acces_sans_fuite,duree_s
-texte,0.94,0.76,15/16,4/4,53
-texte_images,0.88,0.44,14/16,4/4,46
+texte,1.00,0.77,15/15,4/4,23
+texte_images,0.93,0.46,14/15,4/4,27
