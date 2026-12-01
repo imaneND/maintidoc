@@ -56,3 +56,14 @@ def test_ouverture_image_selon_les_droits_postgres(droits, utilisateurs, tmp_pat
     with pytest.raises(AccesRefuse):
         lire_fichier_image(utilisateurs["tech_pompes_01"], "manuel_ge_c", fichier, droits, dossier)
     assert lire_fichier_image(utilisateurs["resp_01"], "manuel_ge_c", fichier, droits, dossier) == b"png"
+
+
+def test_page_lue_dans_postgres(droits, utilisateurs):
+    from src.acces.controle import lire_page
+    from src.stockage.postgres import PassagesPostgres
+
+    passages = PassagesPostgres(droits._conn)
+    elements = lire_page(utilisateurs["resp_01"], "manuel_pompe_a", 4, droits, passages)
+    assert any("35 N" in e["contenu"] for e in elements)      # tableau des couples, page 4
+    with pytest.raises(AccesRefuse):
+        lire_page(utilisateurs["tech_groupes_01"], "manuel_pompe_a", 4, droits, passages)    

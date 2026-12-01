@@ -27,3 +27,16 @@ def lire_fichier_image(utilisateur: Utilisateur, document_id: str, chemin,
     if chemin != doc.chemin.resolve() and dossier_doc not in chemin.parents:
         raise AccesRefuse(f"Accès refusé : ce fichier n'appartient pas à {document_id!r}")
     return chemin.read_bytes()
+
+class PageIntrouvable(LookupError):
+    """La page n'existe pas (levée seulement après le contrôle d'accès)."""
+
+
+def lire_page(utilisateur: Utilisateur, document_id: str, page: int, documents, passages) -> list[dict]:
+    """Texte d'une page. Le droit est vérifié AVANT toute lecture ; un document interdit
+    et un document inexistant donnent le même refus, même pour une page qui n'existe pas."""
+    verifier_acces_document(utilisateur, document_id, documents)
+    elements = passages.texte_page(document_id, page)
+    if not elements:
+        raise PageIntrouvable(f"Page {page} introuvable dans {document_id!r}")
+    return elements

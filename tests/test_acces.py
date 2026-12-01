@@ -89,3 +89,5 @@ def test_ouverture_image_refusee_hors_groupe(index, utilisateurs, tmp_path):
     with pytest.raises(AccesRefuse):
         verifier_acces_document(utilisateurs["tech_pompes_01"], "document_inexistant", documents)
     assert lire_fichier_image(utilisateurs["resp_01"], "manuel_ge_c", fichier, documents, dossier) == b"png"
+
+

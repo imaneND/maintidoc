@@ -125,3 +125,21 @@ class DocumentsPostgres:
         if ligne is None:
             return defaut
         return DocumentDroits(document_id, tuple(ligne[0]), Path(ligne[1]))
+    
+
+class PassagesPostgres:
+    """Lecture des passages d'une page dans PostgreSQL (après contrôle d'accès, voir src/acces/controle.py)."""
+
+    def __init__(self, conn=None):
+        self._conn = conn
+
+    def texte_page(self, document_id: str, page: int) -> list[dict]:
+        requete = ("SELECT passage_id, type_element, contenu, fichier_image FROM passages "
+                   "WHERE document_id = %s AND page = %s ORDER BY passage_id")
+        if self._conn is not None:
+            lignes = self._conn.execute(requete, (document_id, page)).fetchall()
+        else:
+            with connexion() as conn:
+                lignes = conn.execute(requete, (document_id, page)).fetchall()
+        return [{"passage_id": l[0], "type_element": l[1], "contenu": l[2], "fichier_image": l[3]}
+                for l in lignes]

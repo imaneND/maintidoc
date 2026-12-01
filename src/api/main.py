@@ -1,9 +1,8 @@
-"""API de recherche MaintiDoc : POST /search, GET /image (ouverture protégée).
+"""API de recherche MaintiDoc : POST /search, GET /image et GET /page (ouvertures protégées).
 
 Lancement : uvicorn src.api.main:app --port 8000
 """
 from __future__ import annotations
-
 
 import dataclasses
 import os
@@ -12,14 +11,14 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 
-from src.acces.controle import lire_fichier_image
+from src.acces.controle import PageIntrouvable, lire_fichier_image, lire_page
 from src.acces.utilisateurs import AccesRefuse, obtenir_utilisateur
 from src.ingestion.inventaire import lire_inventaire
 from src.recherche.recherche import CONFIGURATIONS, Moteur
-from src.stockage.postgres import DocumentsPostgres
+from src.stockage.postgres import DocumentsPostgres, PassagesPostgres
 
 EXTENSIONS_PHOTO = {".jpg", ".jpeg", ".png", ".webp"}
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024
@@ -39,6 +38,11 @@ def get_documents():
     if os.environ.get("DROITS_SOURCE", "postgres") == "inventaire":
         return {d.document_id: d for d in lire_inventaire(os.environ.get("CORPUS_DIR", "corpus"))}
     return DocumentsPostgres()
+
+
+@lru_cache
+def get_passages():
+    return PassagesPostgres()
 
 
 def get_extraits_dir():
@@ -107,3 +111,23 @@ def image(utilisateur: str, document_id: str, fichier: str, moteur=Depends(get_m
         raise HTTPException(404, "Fichier introuvable.")
     return Response(content=donnees,
                     media_type=TYPES_MIME.get(Path(fichier).suffix.lower(), "application/octet-stream"))
+
+
+@app.get("/page")
+def ouvrir_page(utilisateur: str, document_id: str, page: int = Query(..., ge=1),
+                moteur=Depends(get_moteur), documents=Depends(get_documents),
+                passages=Depends(get_passages)):
+    try:
+        u = obtenir_utilisateur(utilisateur, moteur.utilisateurs)
+        elements = lire_page(u, document_id, page, documents, passages)
+    except AccesRefuse as erreur:
+        raise HTTPException(403, str(erreur))
+    except PageIntrouvable as erreur:
+        raise HTTPException(404, str(erreur))
+    sortie = []
+    for e in elements:
+        fichier = e.pop("fichier_image")
+        e["image_url"] = ("/image?" + urlencode({"utilisateur": utilisateur, "document_id": document_id,
+                                                 "fichier": fichier}) if fichier else None)
+        sortie.append(e)
+    return {"document_id": document_id, "page": page, "elements": sortie}
