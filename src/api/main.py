@@ -4,6 +4,7 @@ Lancement : uvicorn src.api.main:app --port 8000
 """
 from __future__ import annotations
 
+
 import dataclasses
 import os
 import tempfile
@@ -18,6 +19,7 @@ from src.acces.controle import lire_fichier_image
 from src.acces.utilisateurs import AccesRefuse, obtenir_utilisateur
 from src.ingestion.inventaire import lire_inventaire
 from src.recherche.recherche import CONFIGURATIONS, Moteur
+from src.stockage.postgres import DocumentsPostgres
 
 EXTENSIONS_PHOTO = {".jpg", ".jpeg", ".png", ".webp"}
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024
@@ -34,7 +36,9 @@ def get_moteur():
 
 @lru_cache
 def get_documents():
-    return {d.document_id: d for d in lire_inventaire(os.environ.get("CORPUS_DIR", "corpus"))}
+    if os.environ.get("DROITS_SOURCE", "postgres") == "inventaire":
+        return {d.document_id: d for d in lire_inventaire(os.environ.get("CORPUS_DIR", "corpus"))}
+    return DocumentsPostgres()
 
 
 def get_extraits_dir():

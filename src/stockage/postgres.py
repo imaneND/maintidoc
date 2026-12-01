@@ -1,5 +1,6 @@
 """Stockage des métadonnées dans PostgreSQL : table des documents et table des passages."""
 from __future__ import annotations
+from dataclasses import dataclass
 
 import json
 import os
@@ -98,3 +99,29 @@ def charger_passages(conn, chemin_jsonl) -> int:
             """INSERT INTO passages (passage_id, element_id, document_id, page, type_element,
                    contenu, fichier_image) VALUES (%s,%s,%s,%s,%s,%s,%s)""", lignes)
     return len(lignes)
+
+@dataclass(frozen=True)
+class DocumentDroits:
+    """Droits d'accès d'un document, lus dans PostgreSQL."""
+    document_id: str
+    groupes_acces: tuple[str, ...]
+    chemin: Path
+
+
+class DocumentsPostgres:
+    """Même interface que le dictionnaire {document_id: Document} utilisé par src/acces/controle.py :
+    seule la méthode get est nécessaire. Sans connexion fournie, une connexion est ouverte à chaque appel."""
+
+    def __init__(self, conn=None):
+        self._conn = conn
+
+    def get(self, document_id, defaut=None):
+        requete = "SELECT groupes_acces, fichier FROM documents WHERE document_id = %s"
+        if self._conn is not None:
+            ligne = self._conn.execute(requete, (document_id,)).fetchone()
+        else:
+            with connexion() as conn:
+                ligne = conn.execute(requete, (document_id,)).fetchone()
+        if ligne is None:
+            return defaut
+        return DocumentDroits(document_id, tuple(ligne[0]), Path(ligne[1]))
