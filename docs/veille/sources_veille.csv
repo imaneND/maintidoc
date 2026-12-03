@@ -1,0 +1,8 @@
+﻿source_id,titre,auteur_ou_organisation,type,date_publication,url,themes,consulte_le,verifie_par
+S1,Develop a RAG Solution on Azure — RAG chunking phase,Microsoft,documentation,2026-06 (mise à jour affichée : 2026-06-18),https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase,decoupage,2026-11-29,Rania Bikikre
+S2,ColPali: Efficient Document Retrieval with Vision Language Models,Faysse et al.,article,2024-06,https://arxiv.org/abs/2407.01449,recherche multimodale,2026-11-29,Rania Bikikre
+S3,Sigmoid Loss for Language Image Pre-Training (ICCV 2023),Zhai et al.,article,2023-03,https://arxiv.org/abs/2303.15343,recherche multimodale,2026-11-29,Imane Nadif
+S4,Filtering,Qdrant,documentation,non affichée,https://qdrant.tech/documentation/search/filtering/,controle d'acces,2026-11-29,Imane Nadif
+S5,Configure Multitenancy,Qdrant,documentation,non affichée,https://qdrant.tech/documentation/manage-data/multitenancy/,controle d'acces,2026-11-29,Rania Bikikre
+S6,Ragas: Automated Evaluation of Retrieval Augmented Generation,Es et al.,article,2023-09 (révisé en 2025-04),https://arxiv.org/abs/2309.15217,evaluation,2026-11-29, Imane Nadif
+S7,List of Available Metrics,Ragas,documentation,non affichée,https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/,evaluation,2026-11-29, Rania Bikikre
